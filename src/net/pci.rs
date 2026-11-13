@@ -1,3 +1,4 @@
+// Technically this isn't network-only, but we only use it for networking so...
 use log::{error, info};
 
 use x86_64::{

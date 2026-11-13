@@ -4,14 +4,14 @@ use spin::Mutex;
 use crate::{
     bump_frame_allocator::BumpFrameAllocator,
     misc::{get_instant_now, msdelay},
-    net::{e1000_hal::MyHal, pci::pci_init, smoltcp_interface::NetworkStack},
+    net::{e1000_hal::MyHal, network_stack::NetworkStack, pci::pci_init},
 };
 
 pub mod e1000_driver;
 pub mod e1000_hal;
+pub mod network_stack;
 pub mod pci;
 pub mod smoltcp_device;
-pub mod smoltcp_interface;
 
 pub static NETWORK_STACK: Mutex<Option<NetworkStack<'_, MyHal>>> = Mutex::new(None);
 

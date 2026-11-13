@@ -165,7 +165,7 @@ pub extern "C" fn _start() -> ! {
         }
 
         {
-            irc.update();
+            // irc.update();
         }
 
         // render

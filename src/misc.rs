@@ -66,6 +66,7 @@ pub fn msdelay(t: u64) {
 }
 
 pub fn get_instant_now() -> Instant {
+    // TODO: RTC
     let seconds = CMOS.with_mut(super::cmos::CMOS::get_time).timestamp();
     Instant::from_millis(seconds * 1_000)
 }
