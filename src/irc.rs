@@ -4,7 +4,7 @@ use alloc::{format, string::String};
 use log::{trace, warn};
 use smoltcp::{iface::SocketHandle, socket::dns::QueryHandle, wire::IpEndpoint};
 
-use crate::net::NETWORK_STACK;
+use crate::drivers::net::NETWORK_STACK;
 
 enum IrcState {
     QueryingDNS { dns_query: QueryHandle },

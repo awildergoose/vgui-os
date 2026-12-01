@@ -6,7 +6,7 @@ qemu-system-x86_64 ^
     -accel whpx ^
     -cpu host ^
     -smp 1 ^
-    -m 512M ^
+    -m 2G ^
     -cdrom "build\vgui.iso" ^
     -boot d ^
     -vga std ^

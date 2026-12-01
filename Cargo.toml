@@ -23,6 +23,15 @@ smoltcp = { version = "0.14.0", default-features = false, features = [
 chrono = { version = "0.4.45", default-features = false, features = ["alloc"] }
 log = "0.4.35"
 e1000-driver = "0.1.0"
+anyhow = { version = "1", default-features = false }
+
+cue = { path = "../starpsx/cue", version = "0.1.0" }
+starpsx-core = { path = "../starpsx/core", version = "0.1.0" }
+starpsx-renderer = { path = "../starpsx/renderer", version = "0.1.0" }
+hashbrown = { version = "0.17", default-features = false }
+spinning_top = "=0.2.5"
+tiny_sort = "1.0.5"
+tracing = { version = "0.1.44", default-features = false, features = ["log", "log-always"] }
 
 [patch.crates-io]
 ps2 = { path = "vendor/ps2" }

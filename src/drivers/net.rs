@@ -3,8 +3,8 @@ use spin::Mutex;
 
 use crate::{
     bump_frame_allocator::BumpFrameAllocator,
+    drivers::net::{e1000_hal::MyHal, network_stack::NetworkStack, pci::pci_init},
     misc::{get_instant_now, msdelay},
-    net::{e1000_hal::MyHal, network_stack::NetworkStack, pci::pci_init},
 };
 
 pub mod e1000_driver;

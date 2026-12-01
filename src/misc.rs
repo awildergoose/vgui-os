@@ -5,7 +5,6 @@ use limine::{
     BaseRevision, RequestsEndMarker, RequestsStartMarker,
     request::{FramebufferRequest, HhdmRequest, MemmapRequest},
 };
-use linked_list_allocator::LockedHeap;
 use smoltcp::time::Instant;
 use x86_64::instructions::hlt;
 
@@ -13,6 +12,7 @@ use crate::{
     cmos::CMOS,
     color::Color,
     framebuffer::{clear_framebuffer, swap_buffers},
+    heap_allocator::LockedHeapAllocator,
     serial_println,
     text::{
         draw_text, draw_text_formatted, get_formatted_text_height, get_formatted_text_width,
@@ -45,12 +45,14 @@ pub static HHDM_REQUEST: HhdmRequest = HhdmRequest::new();
 pub static REQUEST_END: RequestsEndMarker = RequestsEndMarker::new();
 
 #[global_allocator]
-static ALLOCATOR: LockedHeap = LockedHeap::empty();
+static ALLOCATOR: LockedHeapAllocator = LockedHeapAllocator::new();
 
-pub unsafe fn init_allocator(virtual_start: *mut u8, heap_size: usize) {
-    unsafe {
-        ALLOCATOR.lock().init(virtual_start, heap_size);
-    }
+pub unsafe fn init_allocator(entries: &[&limine::memmap::Entry], hhdm_offset: u64) {
+    ALLOCATOR.0.lock().add_entries(entries, hhdm_offset);
+}
+
+pub unsafe fn init_temporary_allocator(entry: &limine::memmap::Entry, hhdm_offset: u64) {
+    ALLOCATOR.0.lock().init_temporary(entry, hhdm_offset);
 }
 
 // if t < 1000 this will be imprecise

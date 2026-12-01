@@ -15,7 +15,7 @@ use smoltcp::{
 
 use e1000_driver::e1000::{E1000Device, KernelFunc};
 
-use crate::{misc::get_instant_now, net::smoltcp_device::E1000SmolDevice};
+use crate::{drivers::net::smoltcp_device::E1000SmolDevice, misc::get_instant_now};
 
 // Stuff from QEMU defaults (https://www.qemu.org/docs/master/system/devices/net.html#using-the-user-mode-network-stack)
 const MAC: [u8; 6] = [0x52, 0x54, 0x00, 0x12, 0x34, 0x56];

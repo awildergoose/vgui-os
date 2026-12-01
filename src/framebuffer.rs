@@ -220,4 +220,26 @@ impl Surface {
         let row = y.checked_mul(self.width)?;
         row.checked_add(x)
     }
+
+    pub fn blit_from(&mut self, src: &Self, dst_x: usize, dst_y: usize) {
+        if dst_x >= self.width || dst_y >= self.height {
+            return;
+        }
+
+        let copy_width = src.width.min(self.width - dst_x);
+        let copy_height = src.height.min(self.height - dst_y);
+
+        for y in 0..copy_height {
+            let src_index = y * src.width;
+            let dst_index = (dst_y + y) * self.width + dst_x;
+
+            unsafe {
+                core::ptr::copy_nonoverlapping(
+                    src.rgba.add(src_index),
+                    self.rgba.add(dst_index),
+                    copy_width,
+                );
+            }
+        }
+    }
 }
